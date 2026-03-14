@@ -1,0 +1,22 @@
+embedding_size: 64
+layer: 1
+learning_rate: 0.0005
+# node_dropout_rate: 0.1
+# mess_dropout_rate: 0.1
+node_dropout_rate: 0.15
+mess_dropout_rate: 0.15
+# weight_decay: 5e-5
+weight_decay: 8e-5
+# cos_loss: 1
+cos_loss: 1
+user_loss: 1e-08
+item_loss: 1e-07
+train_neg_sample_args: {'sample_num':10}
+stopping_step: 20
+# 划分训练集、验证集、测试集
+benchmark_filename: ['train','valid','test']
+# 序列模型超参数
+max_seq_length: 30
+n_heads: 8
+attn_dropout_prob: 0.1
+hidden_dropout_prob: 0.1

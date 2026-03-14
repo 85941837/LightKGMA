@@ -1,0 +1,257 @@
+Tue 16 Dec 2025 20:29:36 INFO  book-crossing
+The number of users: 11018
+Average actions of users: 2.2369065988926207
+The number of items: 9059
+Average actions of items: 2.72068889379554
+The number of inters: 24644
+The sparsity of the dataset: 99.97530959735107%
+Remain Fields: ['entity_id', 'user_id', 'item_id', 'rating', 'head_id', 'relation_id', 'tail_id']
+The number of entities: 77904
+The number of relations: 27
+The number of triples: 151500
+The number of items that have been linked to KG: 9058
+Tue 16 Dec 2025 20:29:37 INFO  [Training]: train_batch_size = [2048] train_neg_sample_args: [{'sample_num': 4, 'distribution': 'uniform', 'alpha': 1.0, 'dynamic': False, 'candidate_num': 0}]
+Tue 16 Dec 2025 20:29:37 INFO  [Evaluation]: eval_batch_size = [4096] eval_args: [{'split': {'RS': [0.8, 0.1, 0.1]}, 'group_by': 'user', 'order': 'RO', 'mode': 'full'}]
+Tue 16 Dec 2025 20:29:38 INFO  LightKGSqrec(
+  (item_embedding): Embedding(9059, 128)
+  (mamba): MambaBlock(
+    (mamba): Mamba(
+      (in_proj): Linear(in_features=128, out_features=512, bias=False)
+      (conv1d): Conv1d(256, 256, kernel_size=(4,), stride=(1,), padding=(3,), groups=256)
+      (act): SiLU()
+      (x_proj): Linear(in_features=256, out_features=72, bias=False)
+      (dt_proj): Linear(in_features=8, out_features=256, bias=True)
+      (out_proj): Linear(in_features=256, out_features=128, bias=False)
+    )
+    (input_gate): Linear(in_features=128, out_features=128, bias=True)
+    (output_gate): Linear(in_features=128, out_features=128, bias=True)
+    (norm): LayerNorm((128,), eps=1e-05, elementwise_affine=True)
+    (dropout): Dropout(p=0.1, inplace=False)
+  )
+  (fusion_mamba): MambaBlock(
+    (mamba): Mamba(
+      (in_proj): Linear(in_features=128, out_features=512, bias=False)
+      (conv1d): Conv1d(256, 256, kernel_size=(4,), stride=(1,), padding=(3,), groups=256)
+      (act): SiLU()
+      (x_proj): Linear(in_features=256, out_features=40, bias=False)
+      (dt_proj): Linear(in_features=8, out_features=256, bias=True)
+      (out_proj): Linear(in_features=256, out_features=128, bias=False)
+    )
+    (input_gate): Linear(in_features=128, out_features=128, bias=True)
+    (output_gate): Linear(in_features=128, out_features=128, bias=True)
+    (norm): LayerNorm((128,), eps=1e-05, elementwise_affine=True)
+    (dropout): Dropout(p=0.1, inplace=False)
+  )
+  (fusion_gate): Linear(in_features=256, out_features=128, bias=True)
+  (fusion_attention): MultiheadAttention(
+    (out_proj): NonDynamicallyQuantizableLinear(in_features=128, out_features=128, bias=True)
+  )
+  (fusion_layer): Linear(in_features=256, out_features=128, bias=True)
+  (layer_norm): LayerNorm((128,), eps=1e-05, elementwise_affine=True)
+  (dropout): Dropout(p=0.2, inplace=False)
+  (mess_dropout): Dropout(p=0.1, inplace=False)
+  (user_embedding): Embedding(11018, 128)
+  (entity_embedding): Embedding(77904, 128)
+  (relation_embedding): Embedding(53, 1)
+  (mf_loss): BPRLoss()
+)
+Trainable parameters: 12985525
+Tue 16 Dec 2025 20:29:47 INFO  epoch 0 training [time: 8.85s, train loss: 178.0266]
+Tue 16 Dec 2025 20:29:48 INFO  epoch 0 evaluating [time: 0.83s, valid_score: 0.014700]
+Tue 16 Dec 2025 20:29:48 INFO  valid result: 
+recall@10 : 0.0436    mrr@10 : 0.0147    ndcg@10 : 0.0212    hit@10 : 0.0455    precision@10 : 0.0046
+Tue 16 Dec 2025 20:29:48 INFO  Saving current: saved/LightKGSqrec-Dec-16-2025_20-29-38.pth
+Tue 16 Dec 2025 20:29:57 INFO  epoch 1 training [time: 8.28s, train loss: 172.4973]
+Tue 16 Dec 2025 20:29:57 INFO  epoch 1 evaluating [time: 0.82s, valid_score: 0.014800]
+Tue 16 Dec 2025 20:29:57 INFO  valid result: 
+recall@10 : 0.0433    mrr@10 : 0.0148    ndcg@10 : 0.0212    hit@10 : 0.0455    precision@10 : 0.0046
+Tue 16 Dec 2025 20:29:58 INFO  Saving current: saved/LightKGSqrec-Dec-16-2025_20-29-38.pth
+Tue 16 Dec 2025 20:30:06 INFO  epoch 2 training [time: 8.28s, train loss: 168.4631]
+Tue 16 Dec 2025 20:30:07 INFO  epoch 2 evaluating [time: 0.82s, valid_score: 0.014700]
+Tue 16 Dec 2025 20:30:07 INFO  valid result: 
+recall@10 : 0.0454    mrr@10 : 0.0147    ndcg@10 : 0.0216    hit@10 : 0.0476    precision@10 : 0.0048
+Tue 16 Dec 2025 20:30:15 INFO  epoch 3 training [time: 8.27s, train loss: 165.2979]
+Tue 16 Dec 2025 20:30:16 INFO  epoch 3 evaluating [time: 0.81s, valid_score: 0.016200]
+Tue 16 Dec 2025 20:30:16 INFO  valid result: 
+recall@10 : 0.0439    mrr@10 : 0.0162    ndcg@10 : 0.0221    hit@10 : 0.0466    precision@10 : 0.0047
+Tue 16 Dec 2025 20:30:16 INFO  Saving current: saved/LightKGSqrec-Dec-16-2025_20-29-38.pth
+Tue 16 Dec 2025 20:30:25 INFO  epoch 4 training [time: 8.25s, train loss: 162.5868]
+Tue 16 Dec 2025 20:30:25 INFO  epoch 4 evaluating [time: 0.85s, valid_score: 0.017400]
+Tue 16 Dec 2025 20:30:25 INFO  valid result: 
+recall@10 : 0.043    mrr@10 : 0.0174    ndcg@10 : 0.0228    hit@10 : 0.0455    precision@10 : 0.0046
+Tue 16 Dec 2025 20:30:26 INFO  Saving current: saved/LightKGSqrec-Dec-16-2025_20-29-38.pth
+Tue 16 Dec 2025 20:30:34 INFO  epoch 5 training [time: 8.26s, train loss: 159.9363]
+Tue 16 Dec 2025 20:30:35 INFO  epoch 5 evaluating [time: 0.84s, valid_score: 0.018900]
+Tue 16 Dec 2025 20:30:35 INFO  valid result: 
+recall@10 : 0.0442    mrr@10 : 0.0189    ndcg@10 : 0.0239    hit@10 : 0.0476    precision@10 : 0.0048
+Tue 16 Dec 2025 20:30:35 INFO  Saving current: saved/LightKGSqrec-Dec-16-2025_20-29-38.pth
+Tue 16 Dec 2025 20:30:44 INFO  epoch 6 training [time: 8.29s, train loss: 157.2228]
+Tue 16 Dec 2025 20:30:44 INFO  epoch 6 evaluating [time: 0.80s, valid_score: 0.018500]
+Tue 16 Dec 2025 20:30:44 INFO  valid result: 
+recall@10 : 0.0455    mrr@10 : 0.0185    ndcg@10 : 0.0241    hit@10 : 0.0487    precision@10 : 0.0051
+Tue 16 Dec 2025 20:30:53 INFO  epoch 7 training [time: 8.26s, train loss: 154.6452]
+Tue 16 Dec 2025 20:30:53 INFO  epoch 7 evaluating [time: 0.81s, valid_score: 0.022600]
+Tue 16 Dec 2025 20:30:53 INFO  valid result: 
+recall@10 : 0.0478    mrr@10 : 0.0226    ndcg@10 : 0.0275    hit@10 : 0.0525    precision@10 : 0.0054
+Tue 16 Dec 2025 20:30:54 INFO  Saving current: saved/LightKGSqrec-Dec-16-2025_20-29-38.pth
+Tue 16 Dec 2025 20:31:02 INFO  epoch 8 training [time: 8.25s, train loss: 152.2308]
+Tue 16 Dec 2025 20:31:03 INFO  epoch 8 evaluating [time: 0.80s, valid_score: 0.025600]
+Tue 16 Dec 2025 20:31:03 INFO  valid result: 
+recall@10 : 0.0536    mrr@10 : 0.0256    ndcg@10 : 0.0309    hit@10 : 0.0589    precision@10 : 0.0062
+Tue 16 Dec 2025 20:31:03 INFO  Saving current: saved/LightKGSqrec-Dec-16-2025_20-29-38.pth
+Tue 16 Dec 2025 20:31:11 INFO  epoch 9 training [time: 8.25s, train loss: 149.4164]
+Tue 16 Dec 2025 20:31:12 INFO  epoch 9 evaluating [time: 0.82s, valid_score: 0.026900]
+Tue 16 Dec 2025 20:31:12 INFO  valid result: 
+recall@10 : 0.059    mrr@10 : 0.0269    ndcg@10 : 0.0331    hit@10 : 0.0653    precision@10 : 0.0067
+Tue 16 Dec 2025 20:31:12 INFO  Saving current: saved/LightKGSqrec-Dec-16-2025_20-29-38.pth
+Tue 16 Dec 2025 20:31:21 INFO  epoch 10 training [time: 8.26s, train loss: 146.9005]
+Tue 16 Dec 2025 20:31:21 INFO  epoch 10 evaluating [time: 0.79s, valid_score: 0.028300]
+Tue 16 Dec 2025 20:31:21 INFO  valid result: 
+recall@10 : 0.0655    mrr@10 : 0.0283    ndcg@10 : 0.0361    hit@10 : 0.0723    precision@10 : 0.0074
+Tue 16 Dec 2025 20:31:22 INFO  Saving current: saved/LightKGSqrec-Dec-16-2025_20-29-38.pth
+Tue 16 Dec 2025 20:31:30 INFO  epoch 11 training [time: 8.27s, train loss: 144.2224]
+Tue 16 Dec 2025 20:31:31 INFO  epoch 11 evaluating [time: 0.80s, valid_score: 0.034600]
+Tue 16 Dec 2025 20:31:31 INFO  valid result: 
+recall@10 : 0.0766    mrr@10 : 0.0346    ndcg@10 : 0.0431    hit@10 : 0.0851    precision@10 : 0.0088
+Tue 16 Dec 2025 20:31:31 INFO  Saving current: saved/LightKGSqrec-Dec-16-2025_20-29-38.pth
+Tue 16 Dec 2025 20:31:39 INFO  epoch 12 training [time: 8.26s, train loss: 141.6768]
+Tue 16 Dec 2025 20:31:40 INFO  epoch 12 evaluating [time: 0.83s, valid_score: 0.032600]
+Tue 16 Dec 2025 20:31:40 INFO  valid result: 
+recall@10 : 0.0782    mrr@10 : 0.0326    ndcg@10 : 0.0426    hit@10 : 0.0857    precision@10 : 0.0088
+Tue 16 Dec 2025 20:31:48 INFO  epoch 13 training [time: 8.28s, train loss: 139.5574]
+Tue 16 Dec 2025 20:31:49 INFO  epoch 13 evaluating [time: 0.80s, valid_score: 0.036100]
+Tue 16 Dec 2025 20:31:49 INFO  valid result: 
+recall@10 : 0.084    mrr@10 : 0.0361    ndcg@10 : 0.0461    hit@10 : 0.0926    precision@10 : 0.0095
+Tue 16 Dec 2025 20:31:50 INFO  Saving current: saved/LightKGSqrec-Dec-16-2025_20-29-38.pth
+Tue 16 Dec 2025 20:31:58 INFO  epoch 14 training [time: 8.28s, train loss: 138.0173]
+Tue 16 Dec 2025 20:31:59 INFO  epoch 14 evaluating [time: 0.81s, valid_score: 0.032800]
+Tue 16 Dec 2025 20:31:59 INFO  valid result: 
+recall@10 : 0.0822    mrr@10 : 0.0328    ndcg@10 : 0.0433    hit@10 : 0.0915    precision@10 : 0.0093
+Tue 16 Dec 2025 20:32:07 INFO  epoch 15 training [time: 8.25s, train loss: 137.2701]
+Tue 16 Dec 2025 20:32:08 INFO  epoch 15 evaluating [time: 0.80s, valid_score: 0.032900]
+Tue 16 Dec 2025 20:32:08 INFO  valid result: 
+recall@10 : 0.088    mrr@10 : 0.0329    ndcg@10 : 0.0449    hit@10 : 0.0974    precision@10 : 0.0099
+Tue 16 Dec 2025 20:32:16 INFO  epoch 16 training [time: 8.26s, train loss: 136.5715]
+Tue 16 Dec 2025 20:32:17 INFO  epoch 16 evaluating [time: 0.83s, valid_score: 0.031400]
+Tue 16 Dec 2025 20:32:17 INFO  valid result: 
+recall@10 : 0.0836    mrr@10 : 0.0314    ndcg@10 : 0.0425    hit@10 : 0.0915    precision@10 : 0.0093
+Tue 16 Dec 2025 20:32:25 INFO  epoch 17 training [time: 8.27s, train loss: 136.1349]
+Tue 16 Dec 2025 20:32:26 INFO  epoch 17 evaluating [time: 0.81s, valid_score: 0.030900]
+Tue 16 Dec 2025 20:32:26 INFO  valid result: 
+recall@10 : 0.0861    mrr@10 : 0.0309    ndcg@10 : 0.0425    hit@10 : 0.0953    precision@10 : 0.0097
+Tue 16 Dec 2025 20:32:34 INFO  epoch 18 training [time: 8.28s, train loss: 135.7593]
+Tue 16 Dec 2025 20:32:35 INFO  epoch 18 evaluating [time: 0.81s, valid_score: 0.031500]
+Tue 16 Dec 2025 20:32:35 INFO  valid result: 
+recall@10 : 0.0856    mrr@10 : 0.0315    ndcg@10 : 0.0429    hit@10 : 0.0937    precision@10 : 0.0095
+Tue 16 Dec 2025 20:32:43 INFO  epoch 19 training [time: 8.26s, train loss: 135.6939]
+Tue 16 Dec 2025 20:32:44 INFO  epoch 19 evaluating [time: 0.81s, valid_score: 0.036200]
+Tue 16 Dec 2025 20:32:44 INFO  valid result: 
+recall@10 : 0.0934    mrr@10 : 0.0362    ndcg@10 : 0.048    hit@10 : 0.1022    precision@10 : 0.0104
+Tue 16 Dec 2025 20:32:44 INFO  Saving current: saved/LightKGSqrec-Dec-16-2025_20-29-38.pth
+Tue 16 Dec 2025 20:32:53 INFO  epoch 20 training [time: 8.26s, train loss: 135.5721]
+Tue 16 Dec 2025 20:32:53 INFO  epoch 20 evaluating [time: 0.84s, valid_score: 0.035500]
+Tue 16 Dec 2025 20:32:53 INFO  valid result: 
+recall@10 : 0.0974    mrr@10 : 0.0355    ndcg@10 : 0.0488    hit@10 : 0.1055    precision@10 : 0.0108
+Tue 16 Dec 2025 20:33:02 INFO  epoch 21 training [time: 8.29s, train loss: 135.3463]
+Tue 16 Dec 2025 20:33:03 INFO  epoch 21 evaluating [time: 0.81s, valid_score: 0.034600]
+Tue 16 Dec 2025 20:33:03 INFO  valid result: 
+recall@10 : 0.0934    mrr@10 : 0.0346    ndcg@10 : 0.0472    hit@10 : 0.1022    precision@10 : 0.0103
+Tue 16 Dec 2025 20:33:11 INFO  epoch 22 training [time: 8.26s, train loss: 135.0843]
+Tue 16 Dec 2025 20:33:12 INFO  epoch 22 evaluating [time: 0.81s, valid_score: 0.033100]
+Tue 16 Dec 2025 20:33:12 INFO  valid result: 
+recall@10 : 0.0888    mrr@10 : 0.0331    ndcg@10 : 0.0451    hit@10 : 0.0969    precision@10 : 0.0099
+Tue 16 Dec 2025 20:33:20 INFO  epoch 23 training [time: 8.25s, train loss: 135.1470]
+Tue 16 Dec 2025 20:33:21 INFO  epoch 23 evaluating [time: 0.82s, valid_score: 0.031200]
+Tue 16 Dec 2025 20:33:21 INFO  valid result: 
+recall@10 : 0.0859    mrr@10 : 0.0312    ndcg@10 : 0.0428    hit@10 : 0.0937    precision@10 : 0.0095
+Tue 16 Dec 2025 20:33:29 INFO  epoch 24 training [time: 8.25s, train loss: 134.8847]
+Tue 16 Dec 2025 20:33:30 INFO  epoch 24 evaluating [time: 0.83s, valid_score: 0.033200]
+Tue 16 Dec 2025 20:33:30 INFO  valid result: 
+recall@10 : 0.0925    mrr@10 : 0.0332    ndcg@10 : 0.0457    hit@10 : 0.0996    precision@10 : 0.0102
+Tue 16 Dec 2025 20:33:38 INFO  epoch 25 training [time: 8.30s, train loss: 134.6635]
+Tue 16 Dec 2025 20:33:39 INFO  epoch 25 evaluating [time: 0.80s, valid_score: 0.034500]
+Tue 16 Dec 2025 20:33:39 INFO  valid result: 
+recall@10 : 0.091    mrr@10 : 0.0345    ndcg@10 : 0.0465    hit@10 : 0.0985    precision@10 : 0.0101
+Tue 16 Dec 2025 20:33:47 INFO  epoch 26 training [time: 8.27s, train loss: 134.5686]
+Tue 16 Dec 2025 20:33:48 INFO  epoch 26 evaluating [time: 0.80s, valid_score: 0.031100]
+Tue 16 Dec 2025 20:33:48 INFO  valid result: 
+recall@10 : 0.0887    mrr@10 : 0.0311    ndcg@10 : 0.0435    hit@10 : 0.0953    precision@10 : 0.0098
+Tue 16 Dec 2025 20:33:56 INFO  epoch 27 training [time: 8.25s, train loss: 134.5040]
+Tue 16 Dec 2025 20:33:57 INFO  epoch 27 evaluating [time: 0.81s, valid_score: 0.033300]
+Tue 16 Dec 2025 20:33:57 INFO  valid result: 
+recall@10 : 0.091    mrr@10 : 0.0333    ndcg@10 : 0.0458    hit@10 : 0.098    precision@10 : 0.01
+Tue 16 Dec 2025 20:34:05 INFO  epoch 28 training [time: 8.26s, train loss: 134.3015]
+Tue 16 Dec 2025 20:34:06 INFO  epoch 28 evaluating [time: 0.83s, valid_score: 0.033900]
+Tue 16 Dec 2025 20:34:06 INFO  valid result: 
+recall@10 : 0.0931    mrr@10 : 0.0339    ndcg@10 : 0.0466    hit@10 : 0.1012    precision@10 : 0.0104
+Tue 16 Dec 2025 20:34:14 INFO  epoch 29 training [time: 8.27s, train loss: 134.2080]
+Tue 16 Dec 2025 20:34:15 INFO  epoch 29 evaluating [time: 0.86s, valid_score: 0.036200]
+Tue 16 Dec 2025 20:34:15 INFO  valid result: 
+recall@10 : 0.0982    mrr@10 : 0.0362    ndcg@10 : 0.0496    hit@10 : 0.1071    precision@10 : 0.011
+Tue 16 Dec 2025 20:34:16 INFO  Saving current: saved/LightKGSqrec-Dec-16-2025_20-29-38.pth
+Tue 16 Dec 2025 20:34:24 INFO  epoch 30 training [time: 8.29s, train loss: 134.0711]
+Tue 16 Dec 2025 20:34:25 INFO  epoch 30 evaluating [time: 0.84s, valid_score: 0.037400]
+Tue 16 Dec 2025 20:34:25 INFO  valid result: 
+recall@10 : 0.0936    mrr@10 : 0.0374    ndcg@10 : 0.0496    hit@10 : 0.1006    precision@10 : 0.0103
+Tue 16 Dec 2025 20:34:25 INFO  Saving current: saved/LightKGSqrec-Dec-16-2025_20-29-38.pth
+Tue 16 Dec 2025 20:34:33 INFO  epoch 31 training [time: 8.26s, train loss: 133.8846]
+Tue 16 Dec 2025 20:34:34 INFO  epoch 31 evaluating [time: 0.85s, valid_score: 0.035500]
+Tue 16 Dec 2025 20:34:34 INFO  valid result: 
+recall@10 : 0.0973    mrr@10 : 0.0355    ndcg@10 : 0.0488    hit@10 : 0.1044    precision@10 : 0.0107
+Tue 16 Dec 2025 20:34:42 INFO  epoch 32 training [time: 8.28s, train loss: 133.7582]
+Tue 16 Dec 2025 20:34:43 INFO  epoch 32 evaluating [time: 0.82s, valid_score: 0.035100]
+Tue 16 Dec 2025 20:34:43 INFO  valid result: 
+recall@10 : 0.0981    mrr@10 : 0.0351    ndcg@10 : 0.0486    hit@10 : 0.1049    precision@10 : 0.0107
+Tue 16 Dec 2025 20:34:51 INFO  epoch 33 training [time: 8.26s, train loss: 133.7371]
+Tue 16 Dec 2025 20:34:52 INFO  epoch 33 evaluating [time: 0.82s, valid_score: 0.037700]
+Tue 16 Dec 2025 20:34:52 INFO  valid result: 
+recall@10 : 0.1021    mrr@10 : 0.0377    ndcg@10 : 0.0516    hit@10 : 0.1097    precision@10 : 0.0111
+Tue 16 Dec 2025 20:34:53 INFO  Saving current: saved/LightKGSqrec-Dec-16-2025_20-29-38.pth
+Tue 16 Dec 2025 20:35:01 INFO  epoch 34 training [time: 8.24s, train loss: 133.4401]
+Tue 16 Dec 2025 20:35:02 INFO  epoch 34 evaluating [time: 0.86s, valid_score: 0.035600]
+Tue 16 Dec 2025 20:35:02 INFO  valid result: 
+recall@10 : 0.0961    mrr@10 : 0.0356    ndcg@10 : 0.0487    hit@10 : 0.1022    precision@10 : 0.0103
+Tue 16 Dec 2025 20:35:10 INFO  epoch 35 training [time: 8.27s, train loss: 133.2838]
+Tue 16 Dec 2025 20:35:11 INFO  epoch 35 evaluating [time: 0.81s, valid_score: 0.035600]
+Tue 16 Dec 2025 20:35:11 INFO  valid result: 
+recall@10 : 0.0998    mrr@10 : 0.0356    ndcg@10 : 0.0498    hit@10 : 0.1071    precision@10 : 0.011
+Tue 16 Dec 2025 20:35:19 INFO  epoch 36 training [time: 8.27s, train loss: 133.4742]
+Tue 16 Dec 2025 20:35:20 INFO  epoch 36 evaluating [time: 0.83s, valid_score: 0.036500]
+Tue 16 Dec 2025 20:35:20 INFO  valid result: 
+recall@10 : 0.1042    mrr@10 : 0.0365    ndcg@10 : 0.051    hit@10 : 0.1119    precision@10 : 0.0114
+Tue 16 Dec 2025 20:35:28 INFO  epoch 37 training [time: 8.27s, train loss: 133.2139]
+Tue 16 Dec 2025 20:35:29 INFO  epoch 37 evaluating [time: 0.82s, valid_score: 0.035300]
+Tue 16 Dec 2025 20:35:29 INFO  valid result: 
+recall@10 : 0.1007    mrr@10 : 0.0353    ndcg@10 : 0.0493    hit@10 : 0.1087    precision@10 : 0.011
+Tue 16 Dec 2025 20:35:37 INFO  epoch 38 training [time: 8.25s, train loss: 133.0601]
+Tue 16 Dec 2025 20:35:38 INFO  epoch 38 evaluating [time: 0.82s, valid_score: 0.033900]
+Tue 16 Dec 2025 20:35:38 INFO  valid result: 
+recall@10 : 0.0934    mrr@10 : 0.0339    ndcg@10 : 0.0465    hit@10 : 0.1012    precision@10 : 0.0103
+Tue 16 Dec 2025 20:35:46 INFO  epoch 39 training [time: 8.28s, train loss: 133.1072]
+Tue 16 Dec 2025 20:35:47 INFO  epoch 39 evaluating [time: 0.81s, valid_score: 0.034800]
+Tue 16 Dec 2025 20:35:47 INFO  valid result: 
+recall@10 : 0.0935    mrr@10 : 0.0348    ndcg@10 : 0.0473    hit@10 : 0.1006    precision@10 : 0.0102
+Tue 16 Dec 2025 20:35:55 INFO  epoch 40 training [time: 8.25s, train loss: 132.7560]
+Tue 16 Dec 2025 20:35:56 INFO  epoch 40 evaluating [time: 0.82s, valid_score: 0.034000]
+Tue 16 Dec 2025 20:35:56 INFO  valid result: 
+recall@10 : 0.0943    mrr@10 : 0.034    ndcg@10 : 0.0468    hit@10 : 0.1022    precision@10 : 0.0104
+Tue 16 Dec 2025 20:36:04 INFO  epoch 41 training [time: 8.26s, train loss: 132.8925]
+Tue 16 Dec 2025 20:36:05 INFO  epoch 41 evaluating [time: 0.80s, valid_score: 0.031400]
+Tue 16 Dec 2025 20:36:05 INFO  valid result: 
+recall@10 : 0.0947    mrr@10 : 0.0314    ndcg@10 : 0.0451    hit@10 : 0.1017    precision@10 : 0.0104
+Tue 16 Dec 2025 20:36:13 INFO  epoch 42 training [time: 8.25s, train loss: 132.7820]
+Tue 16 Dec 2025 20:36:14 INFO  epoch 42 evaluating [time: 0.81s, valid_score: 0.035000]
+Tue 16 Dec 2025 20:36:14 INFO  valid result: 
+recall@10 : 0.0963    mrr@10 : 0.035    ndcg@10 : 0.0481    hit@10 : 0.1022    precision@10 : 0.0104
+Tue 16 Dec 2025 20:36:23 INFO  epoch 43 training [time: 8.26s, train loss: 132.7191]
+Tue 16 Dec 2025 20:36:23 INFO  epoch 43 evaluating [time: 0.81s, valid_score: 0.033800]
+Tue 16 Dec 2025 20:36:23 INFO  valid result: 
+recall@10 : 0.0921    mrr@10 : 0.0338    ndcg@10 : 0.0467    hit@10 : 0.0996    precision@10 : 0.0103
+Tue 16 Dec 2025 20:36:32 INFO  epoch 44 training [time: 8.26s, train loss: 132.5901]
+Tue 16 Dec 2025 20:36:32 INFO  epoch 44 evaluating [time: 0.82s, valid_score: 0.035000]
+Tue 16 Dec 2025 20:36:32 INFO  valid result: 
+recall@10 : 0.0935    mrr@10 : 0.035    ndcg@10 : 0.0475    hit@10 : 0.1022    precision@10 : 0.0104
+Tue 16 Dec 2025 20:36:32 INFO  Finished training, best eval result in epoch 33
+Tue 16 Dec 2025 20:36:33 INFO  Loading model structure and parameters from saved/LightKGSqrec-Dec-16-2025_20-29-38.pth
+Tue 16 Dec 2025 20:36:34 INFO  Best valid result: OrderedDict([('recall@10', 0.1021), ('mrr@10', 0.0377), ('ndcg@10', 0.0516), ('hit@10', 0.1097), ('precision@10', 0.0111)])
+Tue 16 Dec 2025 20:36:34 INFO  Test result: OrderedDict([('recall@10', 0.1046), ('mrr@10', 0.0366), ('ndcg@10', 0.0517), ('hit@10', 0.1081), ('precision@10', 0.0109)])

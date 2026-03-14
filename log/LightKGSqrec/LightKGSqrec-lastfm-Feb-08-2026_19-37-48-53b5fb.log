@@ -1,0 +1,401 @@
+Sun 08 Feb 2026 19:37:48 INFO  lastfm
+The number of users: 1873
+Average actions of users: 11.310363247863247
+The number of items: 3847
+Average actions of items: 5.50520020800832
+The number of inters: 21173
+The sparsity of the dataset: 99.70615220657862%
+Remain Fields: ['entity_id', 'user_id', 'item_id', 'rating', 'head_id', 'relation_id', 'tail_id']
+The number of entities: 9367
+The number of relations: 62
+The number of triples: 15518
+The number of items that have been linked to KG: 3846
+Sun 08 Feb 2026 19:37:48 INFO  [Training]: train_batch_size = [2048] train_neg_sample_args: [{'sample_num': 10, 'distribution': 'uniform', 'alpha': 1.0, 'dynamic': False, 'candidate_num': 0}]
+Sun 08 Feb 2026 19:37:48 INFO  [Evaluation]: eval_batch_size = [4096] eval_args: [{'split': {'RS': [0.8, 0.1, 0.1]}, 'group_by': 'user', 'order': 'RO', 'mode': 'full'}]
+Sun 08 Feb 2026 19:37:49 INFO  LightKGSqrec(
+  (item_embedding): Embedding(3847, 64)
+  (mamba): MambaBlock(
+    (mamba): Mamba(
+      (in_proj): Linear(in_features=64, out_features=256, bias=False)
+      (conv1d): Conv1d(128, 128, kernel_size=(4,), stride=(1,), padding=(3,), groups=128)
+      (act): SiLU()
+      (x_proj): Linear(in_features=128, out_features=68, bias=False)
+      (dt_proj): Linear(in_features=4, out_features=128, bias=True)
+      (out_proj): Linear(in_features=128, out_features=64, bias=False)
+    )
+    (input_gate): Linear(in_features=64, out_features=64, bias=True)
+    (output_gate): Linear(in_features=64, out_features=64, bias=True)
+    (norm): LayerNorm((64,), eps=1e-05, elementwise_affine=True)
+    (dropout): Dropout(p=0.1, inplace=False)
+  )
+  (fusion_mamba): MambaBlock(
+    (mamba): Mamba(
+      (in_proj): Linear(in_features=64, out_features=256, bias=False)
+      (conv1d): Conv1d(128, 128, kernel_size=(4,), stride=(1,), padding=(3,), groups=128)
+      (act): SiLU()
+      (x_proj): Linear(in_features=128, out_features=36, bias=False)
+      (dt_proj): Linear(in_features=4, out_features=128, bias=True)
+      (out_proj): Linear(in_features=128, out_features=64, bias=False)
+    )
+    (input_gate): Linear(in_features=64, out_features=64, bias=True)
+    (output_gate): Linear(in_features=64, out_features=64, bias=True)
+    (norm): LayerNorm((64,), eps=1e-05, elementwise_affine=True)
+    (dropout): Dropout(p=0.1, inplace=False)
+  )
+  (fusion_gate): Linear(in_features=128, out_features=64, bias=True)
+  (fusion_attention): MultiheadAttention(
+    (out_proj): NonDynamicallyQuantizableLinear(in_features=64, out_features=64, bias=True)
+  )
+  (fusion_layer): Linear(in_features=128, out_features=64, bias=True)
+  (layer_norm): LayerNorm((64,), eps=1e-05, elementwise_affine=True)
+  (dropout): Dropout(p=0.1, inplace=False)
+  (mess_dropout): Dropout(p=0.1, inplace=False)
+  (user_embedding): Embedding(1873, 64)
+  (entity_embedding): Embedding(9367, 64)
+  (relation_embedding): Embedding(123, 1)
+  (mf_loss): BPRLoss()
+)
+Trainable parameters: 1087291
+Sun 08 Feb 2026 19:37:53 INFO  epoch 0 training [time: 4.54s, train loss: 156.7157]
+Sun 08 Feb 2026 19:37:54 INFO  epoch 0 evaluating [time: 0.84s, valid_score: 0.035800]
+Sun 08 Feb 2026 19:37:54 INFO  valid result: 
+recall@10 : 0.1122    mrr@10 : 0.0358    ndcg@10 : 0.0532    hit@10 : 0.1125    precision@10 : 0.0112
+Sun 08 Feb 2026 19:37:54 INFO  Saving current: saved/LightKGSqrec-Feb-08-2026_19-37-49.pth
+Sun 08 Feb 2026 19:37:59 INFO  epoch 1 training [time: 4.32s, train loss: 143.1755]
+Sun 08 Feb 2026 19:37:59 INFO  epoch 1 evaluating [time: 0.80s, valid_score: 0.032900]
+Sun 08 Feb 2026 19:37:59 INFO  valid result: 
+recall@10 : 0.1109    mrr@10 : 0.0329    ndcg@10 : 0.0509    hit@10 : 0.1114    precision@10 : 0.0111
+Sun 08 Feb 2026 19:38:04 INFO  epoch 2 training [time: 4.35s, train loss: 134.2725]
+Sun 08 Feb 2026 19:38:05 INFO  epoch 2 evaluating [time: 0.80s, valid_score: 0.031100]
+Sun 08 Feb 2026 19:38:05 INFO  valid result: 
+recall@10 : 0.1149    mrr@10 : 0.0311    ndcg@10 : 0.0503    hit@10 : 0.1157    precision@10 : 0.0116
+Sun 08 Feb 2026 19:38:09 INFO  epoch 3 training [time: 4.35s, train loss: 127.7567]
+Sun 08 Feb 2026 19:38:10 INFO  epoch 3 evaluating [time: 0.81s, valid_score: 0.031100]
+Sun 08 Feb 2026 19:38:10 INFO  valid result: 
+recall@10 : 0.1154    mrr@10 : 0.0311    ndcg@10 : 0.0504    hit@10 : 0.1163    precision@10 : 0.0116
+Sun 08 Feb 2026 19:38:14 INFO  epoch 4 training [time: 4.33s, train loss: 120.5419]
+Sun 08 Feb 2026 19:38:15 INFO  epoch 4 evaluating [time: 0.79s, valid_score: 0.030200]
+Sun 08 Feb 2026 19:38:15 INFO  valid result: 
+recall@10 : 0.116    mrr@10 : 0.0302    ndcg@10 : 0.0498    hit@10 : 0.1168    precision@10 : 0.0117
+Sun 08 Feb 2026 19:38:19 INFO  epoch 5 training [time: 4.28s, train loss: 112.1787]
+Sun 08 Feb 2026 19:38:20 INFO  epoch 5 evaluating [time: 0.79s, valid_score: 0.033500]
+Sun 08 Feb 2026 19:38:20 INFO  valid result: 
+recall@10 : 0.1181    mrr@10 : 0.0335    ndcg@10 : 0.0529    hit@10 : 0.1189    precision@10 : 0.0119
+Sun 08 Feb 2026 19:38:24 INFO  epoch 6 training [time: 4.24s, train loss: 101.8108]
+Sun 08 Feb 2026 19:38:25 INFO  epoch 6 evaluating [time: 0.81s, valid_score: 0.041000]
+Sun 08 Feb 2026 19:38:25 INFO  valid result: 
+recall@10 : 0.1214    mrr@10 : 0.041    ndcg@10 : 0.0592    hit@10 : 0.1222    precision@10 : 0.0122
+Sun 08 Feb 2026 19:38:25 INFO  Saving current: saved/LightKGSqrec-Feb-08-2026_19-37-49.pth
+Sun 08 Feb 2026 19:38:29 INFO  epoch 7 training [time: 4.23s, train loss: 89.9476]
+Sun 08 Feb 2026 19:38:30 INFO  epoch 7 evaluating [time: 0.82s, valid_score: 0.045100]
+Sun 08 Feb 2026 19:38:30 INFO  valid result: 
+recall@10 : 0.1311    mrr@10 : 0.0451    ndcg@10 : 0.0647    hit@10 : 0.1319    precision@10 : 0.0132
+Sun 08 Feb 2026 19:38:30 INFO  Saving current: saved/LightKGSqrec-Feb-08-2026_19-37-49.pth
+Sun 08 Feb 2026 19:38:34 INFO  epoch 8 training [time: 4.33s, train loss: 77.2910]
+Sun 08 Feb 2026 19:38:35 INFO  epoch 8 evaluating [time: 0.79s, valid_score: 0.046000]
+Sun 08 Feb 2026 19:38:35 INFO  valid result: 
+recall@10 : 0.1378    mrr@10 : 0.046    ndcg@10 : 0.067    hit@10 : 0.1394    precision@10 : 0.0139
+Sun 08 Feb 2026 19:38:35 INFO  Saving current: saved/LightKGSqrec-Feb-08-2026_19-37-49.pth
+Sun 08 Feb 2026 19:38:40 INFO  epoch 9 training [time: 4.25s, train loss: 65.3289]
+Sun 08 Feb 2026 19:38:40 INFO  epoch 9 evaluating [time: 0.80s, valid_score: 0.052700]
+Sun 08 Feb 2026 19:38:40 INFO  valid result: 
+recall@10 : 0.1469    mrr@10 : 0.0527    ndcg@10 : 0.0742    hit@10 : 0.1485    precision@10 : 0.0149
+Sun 08 Feb 2026 19:38:40 INFO  Saving current: saved/LightKGSqrec-Feb-08-2026_19-37-49.pth
+Sun 08 Feb 2026 19:38:45 INFO  epoch 10 training [time: 4.36s, train loss: 55.5534]
+Sun 08 Feb 2026 19:38:45 INFO  epoch 10 evaluating [time: 0.80s, valid_score: 0.061900]
+Sun 08 Feb 2026 19:38:45 INFO  valid result: 
+recall@10 : 0.1542    mrr@10 : 0.0619    ndcg@10 : 0.0831    hit@10 : 0.1561    precision@10 : 0.0156
+Sun 08 Feb 2026 19:38:46 INFO  Saving current: saved/LightKGSqrec-Feb-08-2026_19-37-49.pth
+Sun 08 Feb 2026 19:38:50 INFO  epoch 11 training [time: 4.35s, train loss: 50.2141]
+Sun 08 Feb 2026 19:38:51 INFO  epoch 11 evaluating [time: 0.81s, valid_score: 0.068800]
+Sun 08 Feb 2026 19:38:51 INFO  valid result: 
+recall@10 : 0.1698    mrr@10 : 0.0688    ndcg@10 : 0.0921    hit@10 : 0.1717    precision@10 : 0.0172
+Sun 08 Feb 2026 19:38:51 INFO  Saving current: saved/LightKGSqrec-Feb-08-2026_19-37-49.pth
+Sun 08 Feb 2026 19:38:55 INFO  epoch 12 training [time: 4.32s, train loss: 47.7128]
+Sun 08 Feb 2026 19:38:56 INFO  epoch 12 evaluating [time: 0.80s, valid_score: 0.076400]
+Sun 08 Feb 2026 19:38:56 INFO  valid result: 
+recall@10 : 0.1819    mrr@10 : 0.0764    ndcg@10 : 0.1007    hit@10 : 0.1841    precision@10 : 0.0185
+Sun 08 Feb 2026 19:38:56 INFO  Saving current: saved/LightKGSqrec-Feb-08-2026_19-37-49.pth
+Sun 08 Feb 2026 19:39:00 INFO  epoch 13 training [time: 4.34s, train loss: 45.5268]
+Sun 08 Feb 2026 19:39:01 INFO  epoch 13 evaluating [time: 0.80s, valid_score: 0.083300]
+Sun 08 Feb 2026 19:39:01 INFO  valid result: 
+recall@10 : 0.1927    mrr@10 : 0.0833    ndcg@10 : 0.1085    hit@10 : 0.1948    precision@10 : 0.0195
+Sun 08 Feb 2026 19:39:01 INFO  Saving current: saved/LightKGSqrec-Feb-08-2026_19-37-49.pth
+Sun 08 Feb 2026 19:39:05 INFO  epoch 14 training [time: 4.34s, train loss: 44.1571]
+Sun 08 Feb 2026 19:39:06 INFO  epoch 14 evaluating [time: 0.80s, valid_score: 0.085700]
+Sun 08 Feb 2026 19:39:06 INFO  valid result: 
+recall@10 : 0.2018    mrr@10 : 0.0857    ndcg@10 : 0.1123    hit@10 : 0.2045    precision@10 : 0.0205
+Sun 08 Feb 2026 19:39:06 INFO  Saving current: saved/LightKGSqrec-Feb-08-2026_19-37-49.pth
+Sun 08 Feb 2026 19:39:11 INFO  epoch 15 training [time: 4.32s, train loss: 42.9014]
+Sun 08 Feb 2026 19:39:11 INFO  epoch 15 evaluating [time: 0.80s, valid_score: 0.087600]
+Sun 08 Feb 2026 19:39:11 INFO  valid result: 
+recall@10 : 0.2045    mrr@10 : 0.0876    ndcg@10 : 0.1145    hit@10 : 0.2072    precision@10 : 0.0208
+Sun 08 Feb 2026 19:39:11 INFO  Saving current: saved/LightKGSqrec-Feb-08-2026_19-37-49.pth
+Sun 08 Feb 2026 19:39:16 INFO  epoch 16 training [time: 4.34s, train loss: 42.0013]
+Sun 08 Feb 2026 19:39:16 INFO  epoch 16 evaluating [time: 0.78s, valid_score: 0.090500]
+Sun 08 Feb 2026 19:39:16 INFO  valid result: 
+recall@10 : 0.2104    mrr@10 : 0.0905    ndcg@10 : 0.118    hit@10 : 0.2131    precision@10 : 0.0214
+Sun 08 Feb 2026 19:39:17 INFO  Saving current: saved/LightKGSqrec-Feb-08-2026_19-37-49.pth
+Sun 08 Feb 2026 19:39:21 INFO  epoch 17 training [time: 4.34s, train loss: 41.1578]
+Sun 08 Feb 2026 19:39:22 INFO  epoch 17 evaluating [time: 0.81s, valid_score: 0.094400]
+Sun 08 Feb 2026 19:39:22 INFO  valid result: 
+recall@10 : 0.2172    mrr@10 : 0.0944    ndcg@10 : 0.1225    hit@10 : 0.2201    precision@10 : 0.0221
+Sun 08 Feb 2026 19:39:22 INFO  Saving current: saved/LightKGSqrec-Feb-08-2026_19-37-49.pth
+Sun 08 Feb 2026 19:39:26 INFO  epoch 18 training [time: 4.37s, train loss: 40.3564]
+Sun 08 Feb 2026 19:39:27 INFO  epoch 18 evaluating [time: 0.80s, valid_score: 0.095000]
+Sun 08 Feb 2026 19:39:27 INFO  valid result: 
+recall@10 : 0.2244    mrr@10 : 0.095    ndcg@10 : 0.1248    hit@10 : 0.2271    precision@10 : 0.0228
+Sun 08 Feb 2026 19:39:27 INFO  Saving current: saved/LightKGSqrec-Feb-08-2026_19-37-49.pth
+Sun 08 Feb 2026 19:39:31 INFO  epoch 19 training [time: 4.35s, train loss: 39.8196]
+Sun 08 Feb 2026 19:39:32 INFO  epoch 19 evaluating [time: 0.82s, valid_score: 0.100000]
+Sun 08 Feb 2026 19:39:32 INFO  valid result: 
+recall@10 : 0.2341    mrr@10 : 0.1    ndcg@10 : 0.1308    hit@10 : 0.2379    precision@10 : 0.0238
+Sun 08 Feb 2026 19:39:32 INFO  Saving current: saved/LightKGSqrec-Feb-08-2026_19-37-49.pth
+Sun 08 Feb 2026 19:39:36 INFO  epoch 20 training [time: 4.35s, train loss: 39.2262]
+Sun 08 Feb 2026 19:39:37 INFO  epoch 20 evaluating [time: 0.80s, valid_score: 0.103200]
+Sun 08 Feb 2026 19:39:37 INFO  valid result: 
+recall@10 : 0.2409    mrr@10 : 0.1032    ndcg@10 : 0.1348    hit@10 : 0.2443    precision@10 : 0.0245
+Sun 08 Feb 2026 19:39:37 INFO  Saving current: saved/LightKGSqrec-Feb-08-2026_19-37-49.pth
+Sun 08 Feb 2026 19:39:42 INFO  epoch 21 training [time: 4.37s, train loss: 38.6360]
+Sun 08 Feb 2026 19:39:42 INFO  epoch 21 evaluating [time: 0.80s, valid_score: 0.104600]
+Sun 08 Feb 2026 19:39:42 INFO  valid result: 
+recall@10 : 0.246    mrr@10 : 0.1046    ndcg@10 : 0.1369    hit@10 : 0.2497    precision@10 : 0.025
+Sun 08 Feb 2026 19:39:42 INFO  Saving current: saved/LightKGSqrec-Feb-08-2026_19-37-49.pth
+Sun 08 Feb 2026 19:39:47 INFO  epoch 22 training [time: 4.25s, train loss: 38.4631]
+Sun 08 Feb 2026 19:39:48 INFO  epoch 22 evaluating [time: 0.80s, valid_score: 0.106000]
+Sun 08 Feb 2026 19:39:48 INFO  valid result: 
+recall@10 : 0.2497    mrr@10 : 0.106    ndcg@10 : 0.1388    hit@10 : 0.2535    precision@10 : 0.0254
+Sun 08 Feb 2026 19:39:48 INFO  Saving current: saved/LightKGSqrec-Feb-08-2026_19-37-49.pth
+Sun 08 Feb 2026 19:39:52 INFO  epoch 23 training [time: 4.31s, train loss: 38.0758]
+Sun 08 Feb 2026 19:39:53 INFO  epoch 23 evaluating [time: 0.79s, valid_score: 0.106200]
+Sun 08 Feb 2026 19:39:53 INFO  valid result: 
+recall@10 : 0.2489    mrr@10 : 0.1062    ndcg@10 : 0.139    hit@10 : 0.2519    precision@10 : 0.0253
+Sun 08 Feb 2026 19:39:53 INFO  Saving current: saved/LightKGSqrec-Feb-08-2026_19-37-49.pth
+Sun 08 Feb 2026 19:39:57 INFO  epoch 24 training [time: 4.34s, train loss: 37.7784]
+Sun 08 Feb 2026 19:39:58 INFO  epoch 24 evaluating [time: 0.80s, valid_score: 0.108800]
+Sun 08 Feb 2026 19:39:58 INFO  valid result: 
+recall@10 : 0.2524    mrr@10 : 0.1088    ndcg@10 : 0.1416    hit@10 : 0.2557    precision@10 : 0.0257
+Sun 08 Feb 2026 19:39:58 INFO  Saving current: saved/LightKGSqrec-Feb-08-2026_19-37-49.pth
+Sun 08 Feb 2026 19:40:02 INFO  epoch 25 training [time: 4.34s, train loss: 37.4953]
+Sun 08 Feb 2026 19:40:03 INFO  epoch 25 evaluating [time: 0.80s, valid_score: 0.112700]
+Sun 08 Feb 2026 19:40:03 INFO  valid result: 
+recall@10 : 0.2567    mrr@10 : 0.1127    ndcg@10 : 0.1455    hit@10 : 0.26    precision@10 : 0.0261
+Sun 08 Feb 2026 19:40:03 INFO  Saving current: saved/LightKGSqrec-Feb-08-2026_19-37-49.pth
+Sun 08 Feb 2026 19:40:07 INFO  epoch 26 training [time: 4.32s, train loss: 37.2950]
+Sun 08 Feb 2026 19:40:08 INFO  epoch 26 evaluating [time: 0.78s, valid_score: 0.114600]
+Sun 08 Feb 2026 19:40:08 INFO  valid result: 
+recall@10 : 0.2591    mrr@10 : 0.1146    ndcg@10 : 0.1475    hit@10 : 0.2621    precision@10 : 0.0264
+Sun 08 Feb 2026 19:40:08 INFO  Saving current: saved/LightKGSqrec-Feb-08-2026_19-37-49.pth
+Sun 08 Feb 2026 19:40:12 INFO  epoch 27 training [time: 4.34s, train loss: 37.0649]
+Sun 08 Feb 2026 19:40:13 INFO  epoch 27 evaluating [time: 0.79s, valid_score: 0.113200]
+Sun 08 Feb 2026 19:40:13 INFO  valid result: 
+recall@10 : 0.2602    mrr@10 : 0.1132    ndcg@10 : 0.1466    hit@10 : 0.2632    precision@10 : 0.0265
+Sun 08 Feb 2026 19:40:18 INFO  epoch 28 training [time: 4.35s, train loss: 36.8817]
+Sun 08 Feb 2026 19:40:18 INFO  epoch 28 evaluating [time: 0.79s, valid_score: 0.115300]
+Sun 08 Feb 2026 19:40:18 INFO  valid result: 
+recall@10 : 0.264    mrr@10 : 0.1153    ndcg@10 : 0.149    hit@10 : 0.267    precision@10 : 0.0269
+Sun 08 Feb 2026 19:40:18 INFO  Saving current: saved/LightKGSqrec-Feb-08-2026_19-37-49.pth
+Sun 08 Feb 2026 19:40:23 INFO  epoch 29 training [time: 4.26s, train loss: 36.7196]
+Sun 08 Feb 2026 19:40:24 INFO  epoch 29 evaluating [time: 0.79s, valid_score: 0.117600]
+Sun 08 Feb 2026 19:40:24 INFO  valid result: 
+recall@10 : 0.2648    mrr@10 : 0.1176    ndcg@10 : 0.151    hit@10 : 0.268    precision@10 : 0.0269
+Sun 08 Feb 2026 19:40:24 INFO  Saving current: saved/LightKGSqrec-Feb-08-2026_19-37-49.pth
+Sun 08 Feb 2026 19:40:28 INFO  epoch 30 training [time: 4.32s, train loss: 36.4914]
+Sun 08 Feb 2026 19:40:29 INFO  epoch 30 evaluating [time: 0.81s, valid_score: 0.117500]
+Sun 08 Feb 2026 19:40:29 INFO  valid result: 
+recall@10 : 0.268    mrr@10 : 0.1175    ndcg@10 : 0.1517    hit@10 : 0.2718    precision@10 : 0.0273
+Sun 08 Feb 2026 19:40:33 INFO  epoch 31 training [time: 4.28s, train loss: 36.3396]
+Sun 08 Feb 2026 19:40:34 INFO  epoch 31 evaluating [time: 0.79s, valid_score: 0.117600]
+Sun 08 Feb 2026 19:40:34 INFO  valid result: 
+recall@10 : 0.2731    mrr@10 : 0.1176    ndcg@10 : 0.1532    hit@10 : 0.2766    precision@10 : 0.0278
+Sun 08 Feb 2026 19:40:34 INFO  Saving current: saved/LightKGSqrec-Feb-08-2026_19-37-49.pth
+Sun 08 Feb 2026 19:40:38 INFO  epoch 32 training [time: 4.36s, train loss: 36.2579]
+Sun 08 Feb 2026 19:40:39 INFO  epoch 32 evaluating [time: 0.80s, valid_score: 0.119500]
+Sun 08 Feb 2026 19:40:39 INFO  valid result: 
+recall@10 : 0.2726    mrr@10 : 0.1195    ndcg@10 : 0.1546    hit@10 : 0.2761    precision@10 : 0.0277
+Sun 08 Feb 2026 19:40:39 INFO  Saving current: saved/LightKGSqrec-Feb-08-2026_19-37-49.pth
+Sun 08 Feb 2026 19:40:43 INFO  epoch 33 training [time: 4.31s, train loss: 36.1545]
+Sun 08 Feb 2026 19:40:44 INFO  epoch 33 evaluating [time: 0.80s, valid_score: 0.118100]
+Sun 08 Feb 2026 19:40:44 INFO  valid result: 
+recall@10 : 0.2723    mrr@10 : 0.1181    ndcg@10 : 0.1534    hit@10 : 0.2761    precision@10 : 0.0277
+Sun 08 Feb 2026 19:40:48 INFO  epoch 34 training [time: 4.32s, train loss: 36.1111]
+Sun 08 Feb 2026 19:40:49 INFO  epoch 34 evaluating [time: 0.80s, valid_score: 0.119400]
+Sun 08 Feb 2026 19:40:49 INFO  valid result: 
+recall@10 : 0.2799    mrr@10 : 0.1194    ndcg@10 : 0.1559    hit@10 : 0.2836    precision@10 : 0.0285
+Sun 08 Feb 2026 19:40:54 INFO  epoch 35 training [time: 4.33s, train loss: 35.8359]
+Sun 08 Feb 2026 19:40:54 INFO  epoch 35 evaluating [time: 0.78s, valid_score: 0.121000]
+Sun 08 Feb 2026 19:40:54 INFO  valid result: 
+recall@10 : 0.2788    mrr@10 : 0.121    ndcg@10 : 0.1571    hit@10 : 0.282    precision@10 : 0.0284
+Sun 08 Feb 2026 19:40:54 INFO  Saving current: saved/LightKGSqrec-Feb-08-2026_19-37-49.pth
+Sun 08 Feb 2026 19:40:59 INFO  epoch 36 training [time: 4.31s, train loss: 35.8390]
+Sun 08 Feb 2026 19:40:59 INFO  epoch 36 evaluating [time: 0.80s, valid_score: 0.121500]
+Sun 08 Feb 2026 19:40:59 INFO  valid result: 
+recall@10 : 0.2756    mrr@10 : 0.1215    ndcg@10 : 0.1567    hit@10 : 0.2788    precision@10 : 0.0281
+Sun 08 Feb 2026 19:40:59 INFO  Saving current: saved/LightKGSqrec-Feb-08-2026_19-37-49.pth
+Sun 08 Feb 2026 19:41:04 INFO  epoch 37 training [time: 4.31s, train loss: 35.7885]
+Sun 08 Feb 2026 19:41:05 INFO  epoch 37 evaluating [time: 0.80s, valid_score: 0.122900]
+Sun 08 Feb 2026 19:41:05 INFO  valid result: 
+recall@10 : 0.2745    mrr@10 : 0.1229    ndcg@10 : 0.1575    hit@10 : 0.2783    precision@10 : 0.028
+Sun 08 Feb 2026 19:41:05 INFO  Saving current: saved/LightKGSqrec-Feb-08-2026_19-37-49.pth
+Sun 08 Feb 2026 19:41:09 INFO  epoch 38 training [time: 4.28s, train loss: 35.6936]
+Sun 08 Feb 2026 19:41:10 INFO  epoch 38 evaluating [time: 0.78s, valid_score: 0.122600]
+Sun 08 Feb 2026 19:41:10 INFO  valid result: 
+recall@10 : 0.2801    mrr@10 : 0.1226    ndcg@10 : 0.1588    hit@10 : 0.2836    precision@10 : 0.0285
+Sun 08 Feb 2026 19:41:14 INFO  epoch 39 training [time: 4.34s, train loss: 35.5615]
+Sun 08 Feb 2026 19:41:15 INFO  epoch 39 evaluating [time: 0.79s, valid_score: 0.124500]
+Sun 08 Feb 2026 19:41:15 INFO  valid result: 
+recall@10 : 0.2855    mrr@10 : 0.1245    ndcg@10 : 0.1614    hit@10 : 0.289    precision@10 : 0.0291
+Sun 08 Feb 2026 19:41:15 INFO  Saving current: saved/LightKGSqrec-Feb-08-2026_19-37-49.pth
+Sun 08 Feb 2026 19:41:19 INFO  epoch 40 training [time: 4.22s, train loss: 35.5828]
+Sun 08 Feb 2026 19:41:20 INFO  epoch 40 evaluating [time: 0.79s, valid_score: 0.125200]
+Sun 08 Feb 2026 19:41:20 INFO  valid result: 
+recall@10 : 0.2801    mrr@10 : 0.1252    ndcg@10 : 0.1607    hit@10 : 0.2836    precision@10 : 0.0285
+Sun 08 Feb 2026 19:41:20 INFO  Saving current: saved/LightKGSqrec-Feb-08-2026_19-37-49.pth
+Sun 08 Feb 2026 19:41:24 INFO  epoch 41 training [time: 4.28s, train loss: 35.5363]
+Sun 08 Feb 2026 19:41:25 INFO  epoch 41 evaluating [time: 0.79s, valid_score: 0.127300]
+Sun 08 Feb 2026 19:41:25 INFO  valid result: 
+recall@10 : 0.2847    mrr@10 : 0.1273    ndcg@10 : 0.1633    hit@10 : 0.2879    precision@10 : 0.029
+Sun 08 Feb 2026 19:41:25 INFO  Saving current: saved/LightKGSqrec-Feb-08-2026_19-37-49.pth
+Sun 08 Feb 2026 19:41:29 INFO  epoch 42 training [time: 4.35s, train loss: 35.4558]
+Sun 08 Feb 2026 19:41:30 INFO  epoch 42 evaluating [time: 0.78s, valid_score: 0.128900]
+Sun 08 Feb 2026 19:41:30 INFO  valid result: 
+recall@10 : 0.2831    mrr@10 : 0.1289    ndcg@10 : 0.1642    hit@10 : 0.2863    precision@10 : 0.0288
+Sun 08 Feb 2026 19:41:30 INFO  Saving current: saved/LightKGSqrec-Feb-08-2026_19-37-49.pth
+Sun 08 Feb 2026 19:41:34 INFO  epoch 43 training [time: 4.32s, train loss: 35.5460]
+Sun 08 Feb 2026 19:41:35 INFO  epoch 43 evaluating [time: 0.78s, valid_score: 0.128600]
+Sun 08 Feb 2026 19:41:35 INFO  valid result: 
+recall@10 : 0.2842    mrr@10 : 0.1286    ndcg@10 : 0.1641    hit@10 : 0.2874    precision@10 : 0.029
+Sun 08 Feb 2026 19:41:40 INFO  epoch 44 training [time: 4.33s, train loss: 35.2983]
+Sun 08 Feb 2026 19:41:40 INFO  epoch 44 evaluating [time: 0.78s, valid_score: 0.128600]
+Sun 08 Feb 2026 19:41:40 INFO  valid result: 
+recall@10 : 0.2874    mrr@10 : 0.1286    ndcg@10 : 0.1648    hit@10 : 0.2906    precision@10 : 0.0293
+Sun 08 Feb 2026 19:41:45 INFO  epoch 45 training [time: 4.29s, train loss: 35.3900]
+Sun 08 Feb 2026 19:41:45 INFO  epoch 45 evaluating [time: 0.78s, valid_score: 0.128000]
+Sun 08 Feb 2026 19:41:45 INFO  valid result: 
+recall@10 : 0.2879    mrr@10 : 0.128    ndcg@10 : 0.1646    hit@10 : 0.2912    precision@10 : 0.0293
+Sun 08 Feb 2026 19:41:50 INFO  epoch 46 training [time: 4.27s, train loss: 35.2849]
+Sun 08 Feb 2026 19:41:50 INFO  epoch 46 evaluating [time: 0.77s, valid_score: 0.125900]
+Sun 08 Feb 2026 19:41:50 INFO  valid result: 
+recall@10 : 0.2815    mrr@10 : 0.1259    ndcg@10 : 0.1615    hit@10 : 0.2847    precision@10 : 0.0287
+Sun 08 Feb 2026 19:41:55 INFO  epoch 47 training [time: 4.34s, train loss: 35.2264]
+Sun 08 Feb 2026 19:41:56 INFO  epoch 47 evaluating [time: 0.79s, valid_score: 0.127200]
+Sun 08 Feb 2026 19:41:56 INFO  valid result: 
+recall@10 : 0.2893    mrr@10 : 0.1272    ndcg@10 : 0.1643    hit@10 : 0.2928    precision@10 : 0.0295
+Sun 08 Feb 2026 19:42:00 INFO  epoch 48 training [time: 4.33s, train loss: 35.1148]
+Sun 08 Feb 2026 19:42:01 INFO  epoch 48 evaluating [time: 0.79s, valid_score: 0.128100]
+Sun 08 Feb 2026 19:42:01 INFO  valid result: 
+recall@10 : 0.2896    mrr@10 : 0.1281    ndcg@10 : 0.165    hit@10 : 0.2928    precision@10 : 0.0295
+Sun 08 Feb 2026 19:42:05 INFO  epoch 49 training [time: 4.36s, train loss: 35.1273]
+Sun 08 Feb 2026 19:42:06 INFO  epoch 49 evaluating [time: 0.79s, valid_score: 0.128600]
+Sun 08 Feb 2026 19:42:06 INFO  valid result: 
+recall@10 : 0.2914    mrr@10 : 0.1286    ndcg@10 : 0.1657    hit@10 : 0.2955    precision@10 : 0.0297
+Sun 08 Feb 2026 19:42:10 INFO  epoch 50 training [time: 4.32s, train loss: 35.0568]
+Sun 08 Feb 2026 19:42:11 INFO  epoch 50 evaluating [time: 0.80s, valid_score: 0.130700]
+Sun 08 Feb 2026 19:42:11 INFO  valid result: 
+recall@10 : 0.2909    mrr@10 : 0.1307    ndcg@10 : 0.1673    hit@10 : 0.2944    precision@10 : 0.0296
+Sun 08 Feb 2026 19:42:11 INFO  Saving current: saved/LightKGSqrec-Feb-08-2026_19-37-49.pth
+Sun 08 Feb 2026 19:42:15 INFO  epoch 51 training [time: 4.35s, train loss: 35.0498]
+Sun 08 Feb 2026 19:42:16 INFO  epoch 51 evaluating [time: 0.79s, valid_score: 0.129400]
+Sun 08 Feb 2026 19:42:16 INFO  valid result: 
+recall@10 : 0.2917    mrr@10 : 0.1294    ndcg@10 : 0.1665    hit@10 : 0.2949    precision@10 : 0.0297
+Sun 08 Feb 2026 19:42:21 INFO  epoch 52 training [time: 4.35s, train loss: 35.0256]
+Sun 08 Feb 2026 19:42:21 INFO  epoch 52 evaluating [time: 0.79s, valid_score: 0.129200]
+Sun 08 Feb 2026 19:42:21 INFO  valid result: 
+recall@10 : 0.2882    mrr@10 : 0.1292    ndcg@10 : 0.1656    hit@10 : 0.2917    precision@10 : 0.0293
+Sun 08 Feb 2026 19:42:26 INFO  epoch 53 training [time: 4.32s, train loss: 35.0400]
+Sun 08 Feb 2026 19:42:26 INFO  epoch 53 evaluating [time: 0.78s, valid_score: 0.130500]
+Sun 08 Feb 2026 19:42:26 INFO  valid result: 
+recall@10 : 0.2858    mrr@10 : 0.1305    ndcg@10 : 0.166    hit@10 : 0.289    precision@10 : 0.0291
+Sun 08 Feb 2026 19:42:31 INFO  epoch 54 training [time: 4.32s, train loss: 35.0024]
+Sun 08 Feb 2026 19:42:32 INFO  epoch 54 evaluating [time: 0.78s, valid_score: 0.131400]
+Sun 08 Feb 2026 19:42:32 INFO  valid result: 
+recall@10 : 0.2917    mrr@10 : 0.1314    ndcg@10 : 0.168    hit@10 : 0.2949    precision@10 : 0.0297
+Sun 08 Feb 2026 19:42:32 INFO  Saving current: saved/LightKGSqrec-Feb-08-2026_19-37-49.pth
+Sun 08 Feb 2026 19:42:36 INFO  epoch 55 training [time: 4.34s, train loss: 35.1039]
+Sun 08 Feb 2026 19:42:37 INFO  epoch 55 evaluating [time: 0.80s, valid_score: 0.129300]
+Sun 08 Feb 2026 19:42:37 INFO  valid result: 
+recall@10 : 0.292    mrr@10 : 0.1293    ndcg@10 : 0.1664    hit@10 : 0.2949    precision@10 : 0.0297
+Sun 08 Feb 2026 19:42:41 INFO  epoch 56 training [time: 4.25s, train loss: 34.9645]
+Sun 08 Feb 2026 19:42:42 INFO  epoch 56 evaluating [time: 0.78s, valid_score: 0.130900]
+Sun 08 Feb 2026 19:42:42 INFO  valid result: 
+recall@10 : 0.292    mrr@10 : 0.1309    ndcg@10 : 0.1676    hit@10 : 0.2949    precision@10 : 0.0297
+Sun 08 Feb 2026 19:42:46 INFO  epoch 57 training [time: 4.33s, train loss: 34.8932]
+Sun 08 Feb 2026 19:42:47 INFO  epoch 57 evaluating [time: 0.78s, valid_score: 0.130500]
+Sun 08 Feb 2026 19:42:47 INFO  valid result: 
+recall@10 : 0.2906    mrr@10 : 0.1305    ndcg@10 : 0.167    hit@10 : 0.2939    precision@10 : 0.0295
+Sun 08 Feb 2026 19:42:51 INFO  epoch 58 training [time: 4.29s, train loss: 34.8523]
+Sun 08 Feb 2026 19:42:52 INFO  epoch 58 evaluating [time: 0.79s, valid_score: 0.129600]
+Sun 08 Feb 2026 19:42:52 INFO  valid result: 
+recall@10 : 0.2906    mrr@10 : 0.1296    ndcg@10 : 0.1664    hit@10 : 0.2939    precision@10 : 0.0295
+Sun 08 Feb 2026 19:42:56 INFO  epoch 59 training [time: 4.34s, train loss: 34.8029]
+Sun 08 Feb 2026 19:42:57 INFO  epoch 59 evaluating [time: 0.79s, valid_score: 0.128200]
+Sun 08 Feb 2026 19:42:57 INFO  valid result: 
+recall@10 : 0.2869    mrr@10 : 0.1282    ndcg@10 : 0.1646    hit@10 : 0.2901    precision@10 : 0.0292
+Sun 08 Feb 2026 19:43:01 INFO  epoch 60 training [time: 4.33s, train loss: 34.8014]
+Sun 08 Feb 2026 19:43:02 INFO  epoch 60 evaluating [time: 0.78s, valid_score: 0.126200]
+Sun 08 Feb 2026 19:43:02 INFO  valid result: 
+recall@10 : 0.2893    mrr@10 : 0.1262    ndcg@10 : 0.1636    hit@10 : 0.2922    precision@10 : 0.0294
+Sun 08 Feb 2026 19:43:06 INFO  epoch 61 training [time: 4.30s, train loss: 34.8496]
+Sun 08 Feb 2026 19:43:07 INFO  epoch 61 evaluating [time: 0.78s, valid_score: 0.125200]
+Sun 08 Feb 2026 19:43:07 INFO  valid result: 
+recall@10 : 0.2877    mrr@10 : 0.1252    ndcg@10 : 0.1625    hit@10 : 0.2906    precision@10 : 0.0292
+Sun 08 Feb 2026 19:43:12 INFO  epoch 62 training [time: 4.35s, train loss: 34.8924]
+Sun 08 Feb 2026 19:43:12 INFO  epoch 62 evaluating [time: 0.79s, valid_score: 0.125100]
+Sun 08 Feb 2026 19:43:12 INFO  valid result: 
+recall@10 : 0.2839    mrr@10 : 0.1251    ndcg@10 : 0.1615    hit@10 : 0.2869    precision@10 : 0.0288
+Sun 08 Feb 2026 19:43:17 INFO  epoch 63 training [time: 4.22s, train loss: 34.8037]
+Sun 08 Feb 2026 19:43:17 INFO  epoch 63 evaluating [time: 0.78s, valid_score: 0.125600]
+Sun 08 Feb 2026 19:43:17 INFO  valid result: 
+recall@10 : 0.2869    mrr@10 : 0.1256    ndcg@10 : 0.1627    hit@10 : 0.2901    precision@10 : 0.0292
+Sun 08 Feb 2026 19:43:22 INFO  epoch 64 training [time: 4.33s, train loss: 34.7670]
+Sun 08 Feb 2026 19:43:22 INFO  epoch 64 evaluating [time: 0.79s, valid_score: 0.125200]
+Sun 08 Feb 2026 19:43:22 INFO  valid result: 
+recall@10 : 0.2871    mrr@10 : 0.1252    ndcg@10 : 0.1625    hit@10 : 0.2901    precision@10 : 0.0292
+Sun 08 Feb 2026 19:43:27 INFO  epoch 65 training [time: 4.34s, train loss: 34.7677]
+Sun 08 Feb 2026 19:43:28 INFO  epoch 65 evaluating [time: 0.79s, valid_score: 0.125500]
+Sun 08 Feb 2026 19:43:28 INFO  valid result: 
+recall@10 : 0.2861    mrr@10 : 0.1255    ndcg@10 : 0.1624    hit@10 : 0.289    precision@10 : 0.0291
+Sun 08 Feb 2026 19:43:32 INFO  epoch 66 training [time: 4.30s, train loss: 34.7240]
+Sun 08 Feb 2026 19:43:33 INFO  epoch 66 evaluating [time: 0.77s, valid_score: 0.129500]
+Sun 08 Feb 2026 19:43:33 INFO  valid result: 
+recall@10 : 0.2869    mrr@10 : 0.1295    ndcg@10 : 0.1657    hit@10 : 0.2901    precision@10 : 0.0292
+Sun 08 Feb 2026 19:43:37 INFO  epoch 67 training [time: 4.34s, train loss: 34.6732]
+Sun 08 Feb 2026 19:43:38 INFO  epoch 67 evaluating [time: 0.79s, valid_score: 0.129100]
+Sun 08 Feb 2026 19:43:38 INFO  valid result: 
+recall@10 : 0.2885    mrr@10 : 0.1291    ndcg@10 : 0.1657    hit@10 : 0.2917    precision@10 : 0.0293
+Sun 08 Feb 2026 19:43:42 INFO  epoch 68 training [time: 4.20s, train loss: 34.8023]
+Sun 08 Feb 2026 19:43:43 INFO  epoch 68 evaluating [time: 0.80s, valid_score: 0.127100]
+Sun 08 Feb 2026 19:43:43 INFO  valid result: 
+recall@10 : 0.2898    mrr@10 : 0.1271    ndcg@10 : 0.1644    hit@10 : 0.2928    precision@10 : 0.0294
+Sun 08 Feb 2026 19:43:47 INFO  epoch 69 training [time: 4.35s, train loss: 34.6941]
+Sun 08 Feb 2026 19:43:48 INFO  epoch 69 evaluating [time: 0.82s, valid_score: 0.128800]
+Sun 08 Feb 2026 19:43:48 INFO  valid result: 
+recall@10 : 0.2898    mrr@10 : 0.1288    ndcg@10 : 0.1657    hit@10 : 0.2928    precision@10 : 0.0295
+Sun 08 Feb 2026 19:43:52 INFO  epoch 70 training [time: 4.32s, train loss: 34.6546]
+Sun 08 Feb 2026 19:43:53 INFO  epoch 70 evaluating [time: 0.79s, valid_score: 0.125200]
+Sun 08 Feb 2026 19:43:53 INFO  valid result: 
+recall@10 : 0.2861    mrr@10 : 0.1252    ndcg@10 : 0.1622    hit@10 : 0.2896    precision@10 : 0.0292
+Sun 08 Feb 2026 19:43:57 INFO  epoch 71 training [time: 4.33s, train loss: 34.5760]
+Sun 08 Feb 2026 19:43:58 INFO  epoch 71 evaluating [time: 0.80s, valid_score: 0.124400]
+Sun 08 Feb 2026 19:43:58 INFO  valid result: 
+recall@10 : 0.2823    mrr@10 : 0.1244    ndcg@10 : 0.1608    hit@10 : 0.2853    precision@10 : 0.0287
+Sun 08 Feb 2026 19:44:03 INFO  epoch 72 training [time: 4.31s, train loss: 34.5878]
+Sun 08 Feb 2026 19:44:03 INFO  epoch 72 evaluating [time: 0.79s, valid_score: 0.123500]
+Sun 08 Feb 2026 19:44:03 INFO  valid result: 
+recall@10 : 0.2847    mrr@10 : 0.1235    ndcg@10 : 0.1606    hit@10 : 0.2885    precision@10 : 0.029
+Sun 08 Feb 2026 19:44:08 INFO  epoch 73 training [time: 4.33s, train loss: 34.6464]
+Sun 08 Feb 2026 19:44:08 INFO  epoch 73 evaluating [time: 0.80s, valid_score: 0.127200]
+Sun 08 Feb 2026 19:44:08 INFO  valid result: 
+recall@10 : 0.2815    mrr@10 : 0.1272    ndcg@10 : 0.1628    hit@10 : 0.2847    precision@10 : 0.0287
+Sun 08 Feb 2026 19:44:13 INFO  epoch 74 training [time: 4.29s, train loss: 34.6190]
+Sun 08 Feb 2026 19:44:14 INFO  epoch 74 evaluating [time: 0.78s, valid_score: 0.124100]
+Sun 08 Feb 2026 19:44:14 INFO  valid result: 
+recall@10 : 0.2807    mrr@10 : 0.1241    ndcg@10 : 0.1602    hit@10 : 0.2842    precision@10 : 0.0286
+Sun 08 Feb 2026 19:44:18 INFO  epoch 75 training [time: 4.30s, train loss: 34.6013]
+Sun 08 Feb 2026 19:44:19 INFO  epoch 75 evaluating [time: 0.79s, valid_score: 0.123900]
+Sun 08 Feb 2026 19:44:19 INFO  valid result: 
+recall@10 : 0.2877    mrr@10 : 0.1239    ndcg@10 : 0.1615    hit@10 : 0.2917    precision@10 : 0.0293
+Sun 08 Feb 2026 19:44:19 INFO  Finished training, best eval result in epoch 54
+Sun 08 Feb 2026 19:44:19 INFO  Loading model structure and parameters from saved/LightKGSqrec-Feb-08-2026_19-37-49.pth
+Sun 08 Feb 2026 19:44:19 INFO  Best valid result: OrderedDict([('recall@10', 0.2917), ('mrr@10', 0.1314), ('ndcg@10', 0.168), ('hit@10', 0.2949), ('precision@10', 0.0297)])
+Sun 08 Feb 2026 19:44:19 INFO  Test result: OrderedDict([('recall@10', 0.2713), ('mrr@10', 0.1235), ('ndcg@10', 0.1569), ('hit@10', 0.2764), ('precision@10', 0.0279)])
